@@ -28,6 +28,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install --no-package-lock
+      - run: npm run copy:web
       - run: npx cap add android
       - run: npm run android:sync
       - run: ./android/gradlew --no-daemon -p android assembleDebug

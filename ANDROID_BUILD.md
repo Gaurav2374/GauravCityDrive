@@ -9,6 +9,7 @@ Then run these commands from the project directory:
 
 ```powershell
 npm install
+npm run copy:web
 npx cap add android
 npm run android:sync
 ```
