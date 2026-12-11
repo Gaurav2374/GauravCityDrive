@@ -723,12 +723,14 @@ let score = 0;
 let isPaused = false;
 let nitroActive = false;
 let driveMessageUntil = 0;
+let nextTrafficWarningAt = 0;
 let lives = 3;
 let gameOver = false;
 
 // START BUTTON
 document.getElementById('start-button').addEventListener('click', () => {
     gameStarted = true;
+    document.body.classList.add('game-active');
     document.getElementById('start-button').style.display = 'none';
     document.getElementById('map-selector').style.display = 'none';
 });
@@ -745,6 +747,7 @@ document.getElementById('restart-button').addEventListener('click', () => {
     coinCount = 0;
     gameOver = false;
     gameStarted = true;
+    document.body.classList.add('game-active');
     isPaused = false;
     trafficCars.forEach((trafficCar, index) => {
         trafficCar.position.set(
@@ -1053,7 +1056,8 @@ function checkCollision() {
 }
 
 function updateTrafficWarning() {
-    if (Date.now() < driveMessageUntil) return;
+    const now = Date.now();
+    if (now < driveMessageUntil) return;
 
     const carAhead = trafficCars.some((trafficCar) => {
         const distanceAhead = car.position.z - trafficCar.position.z;
@@ -1061,13 +1065,17 @@ function updateTrafficWarning() {
         return sameLane && distanceAhead > 0 && distanceAhead < 34;
     });
 
-    if (carAhead) {
-        showDriveMessage('CAR AHEAD! Steer ◀ ▶ or slow down.', 100);
-    } else {
-        const message = document.getElementById('drive-message');
-        message.textContent = '';
-        message.classList.remove('visible');
+    if (carAhead && now >= nextTrafficWarningAt) {
+        showDriveMessage('CAR AHEAD! Steer ◀ ▶ or slow down.', 900);
+        nextTrafficWarningAt = now + 5000;
+        return;
     }
+
+    if (!carAhead) nextTrafficWarningAt = 0;
+
+    const message = document.getElementById('drive-message');
+    message.textContent = '';
+    message.classList.remove('visible');
 }
 
 function showDriveMessage(text, duration) {
