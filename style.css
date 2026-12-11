@@ -25,9 +25,14 @@ canvas {
 
 #game-ui {
     position: absolute;
-    top: 20px;
-    left: 0;
-    width: 100%;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 16px);
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(8, 15, 24, 0.72);
     text-align: center;
     color: white;
     z-index: 10;
@@ -35,26 +40,24 @@ canvas {
 }
 
 #game-ui h1 {
-    font-size: 28px;
+    font-size: clamp(14px, 2.8vw, 22px);
     font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    white-space: nowrap;
     text-shadow: 2px 2px 5px black;
 }
 
 #game-ui p {
-    margin-top: 8px;
-    font-size: 14px;
-    letter-spacing: 4px;
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
     text-shadow: 2px 2px 4px black;
 }
 
 @media (max-width: 600px) {
-    #game-ui h1 {
-        font-size: 20px;
-    }
-
     #game-ui p {
-        font-size: 10px;
-        letter-spacing: 2px;
+        display: none;
     }
 }
 
@@ -105,28 +108,30 @@ canvas {
 
 #view-toggle {
     position: absolute;
-    top: 20px;
-    left: 20px;
+    top: calc(50% - 36px);
+    left: 10px;
     z-index: 25;
-    padding: 11px 15px;
+    padding: 8px 10px;
     border: 2px solid white;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.72);
     color: white;
+    font-size: 11px;
     font-weight: bold;
     cursor: pointer;
 }
 
 #track-toggle {
     position: absolute;
-    top: 20px;
-    left: 205px;
+    top: calc(50% + 8px);
+    left: 10px;
     z-index: 25;
-    padding: 11px 15px;
+    padding: 8px 10px;
     border: 2px solid white;
     border-radius: 10px;
     background: rgba(0, 0, 0, 0.72);
     color: white;
+    font-size: 11px;
     font-weight: bold;
     cursor: pointer;
 }
@@ -189,7 +194,7 @@ canvas {
 
 #dashboard {
     position: absolute;
-    top: 88px;
+    top: 60px;
     left: 50%;
     transform: translateX(-50%);
     display: grid;
@@ -204,18 +209,18 @@ body:not(.game-active) #dashboard {
 }
 
 .dashboard-box {
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(8, 15, 24, 0.78);
     color: white;
     min-width: 0;
     padding: 6px 4px;
     border-radius: 8px;
-    border: 1px solid #00ff99;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     text-align: center;
 }
 
 .dashboard-box span {
     font-size: 10px;
-    color: #00ff99;
+    color: #cbd5e1;
 }
 
 .dashboard-box h2 {
@@ -228,12 +233,8 @@ body:not(.game-active) #dashboard {
 }
 
 @media (max-width: 600px) {
-    #game-ui {
-        display: none;
-    }
-
     #dashboard {
-        top: 88px;
+        top: 58px;
         width: calc(100vw - 16px);
         gap: 3px;
     }
@@ -247,14 +248,14 @@ body:not(.game-active) #dashboard {
     }
 
     #view-toggle {
-        top: 12px;
+        top: calc(50% - 36px);
         left: 10px;
         padding: 9px;
         font-size: 11px;
     }
 
     #track-toggle {
-        top: 49px;
+        top: calc(50% + 8px);
         left: 10px;
         padding: 8px;
         font-size: 10px;
@@ -338,7 +339,7 @@ body:not(.game-active) #dashboard {
 
 @media (max-width: 600px) {
     #sound-controls {
-        top: 160px;
+        top: calc(50% - 58px);
         right: 10px;
         flex-direction: column;
     }
@@ -486,8 +487,8 @@ body:not(.game-active) #dashboard {
 
 #pause-button {
     position: absolute;
-    top: 65px;
-    right: 20px;
+    top: 10px;
+    right: 10px;
     z-index: 25;
 
     padding: 12px 20px;
@@ -508,7 +509,7 @@ body:not(.game-active) #dashboard {
 
 @media (max-width: 600px) {
     #pause-button {
-        top: 260px;
+        top: 110px;
         right: 10px;
         font-size: 12px;
         padding: 10px;
@@ -517,31 +518,19 @@ body:not(.game-active) #dashboard {
 
 body:not(.game-active) #pause-button,
 body:not(.game-active) #nitro,
-body:not(.game-active) #sound-controls {
+body:not(.game-active) #sound-controls,
+body:not(.game-active) #view-toggle,
+body:not(.game-active) #track-toggle {
     display: none;
 }
 
 @media (max-height: 450px) {
-    #game-ui {
+    #game-ui p {
         display: none;
     }
 
-    #view-toggle {
-        top: 10px;
-        left: 10px;
-        padding: 8px 10px;
-        font-size: 11px;
-    }
-
-    #track-toggle {
-        top: 10px;
-        left: 155px;
-        padding: 8px 10px;
-        font-size: 11px;
-    }
-
     #sound-controls {
-        top: 10px;
+        top: calc(50% - 58px);
         right: 10px;
         gap: 5px;
     }
@@ -552,7 +541,7 @@ body:not(.game-active) #sound-controls {
     }
 
     #dashboard {
-        top: 60px;
+        top: 52px;
     }
 
     #map-selector {
@@ -571,7 +560,7 @@ body:not(.game-active) #sound-controls {
     }
 
     #pause-button {
-        top: 120px;
+        top: 10px;
         right: 10px;
         padding: 8px 12px;
         font-size: 12px;
