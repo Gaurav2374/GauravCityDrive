@@ -733,6 +733,7 @@ document.getElementById('start-button').addEventListener('click', () => {
     document.body.classList.add('game-active');
     document.getElementById('start-button').style.display = 'none';
     document.getElementById('map-selector').style.display = 'none';
+    startEngineSound();
 });
 
 document.getElementById('restart-button').addEventListener('click', () => {
@@ -749,6 +750,7 @@ document.getElementById('restart-button').addEventListener('click', () => {
     gameStarted = true;
     document.body.classList.add('game-active');
     isPaused = false;
+    startEngineSound();
     trafficCars.forEach((trafficCar, index) => {
         trafficCar.position.set(
             [-3.8, 0, 3.8][index % 3],
@@ -888,6 +890,8 @@ function animate() {
     } else {
         updateDashboard();
     }
+
+    updateEngineSound();
 
     ground.position.z = car.position.z;
     roadSegments.forEach((segment) => {
@@ -1089,6 +1093,63 @@ function showDriveMessage(text, duration) {
 let soundEnabled = true;
 
 const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+let engineOscillator;
+let engineHarmonic;
+let engineFilter;
+let engineGain;
+let engineSoundStarted = false;
+let lastEngineSoundUpdate = 0;
+
+function startEngineSound() {
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    if (engineSoundStarted) return;
+
+    engineOscillator = audioContext.createOscillator();
+    engineHarmonic = audioContext.createOscillator();
+    engineFilter = audioContext.createBiquadFilter();
+    engineGain = audioContext.createGain();
+
+    engineOscillator.type = 'sawtooth';
+    engineHarmonic.type = 'triangle';
+    engineFilter.type = 'lowpass';
+    engineFilter.frequency.value = 800;
+    engineFilter.Q.value = 0.7;
+    engineGain.gain.value = 0;
+
+    engineOscillator.connect(engineFilter);
+    engineHarmonic.connect(engineFilter);
+    engineFilter.connect(engineGain);
+    engineGain.connect(audioContext.destination);
+
+    engineOscillator.start();
+    engineHarmonic.start();
+    engineSoundStarted = true;
+    updateEngineSound(true);
+}
+
+function updateEngineSound(force = false) {
+    if (!engineSoundStarted) return;
+
+    const now = audioContext.currentTime;
+    if (!force && now - lastEngineSoundUpdate < 0.05) return;
+    lastEngineSoundUpdate = now;
+
+    const accelerating = keys['arrowup'] || keys['w'];
+    const running = gameStarted && !isPaused && !gameOver && soundEnabled;
+    const revs = running
+        ? 70 + speed * 75 + (accelerating ? 25 : 0) + (nitroActive ? 35 : 0)
+        : 60;
+    const volume = running
+        ? 0.035 + speed * 0.025 + (accelerating ? 0.02 : 0)
+        : 0;
+
+    engineOscillator.frequency.setTargetAtTime(revs, now, 0.08);
+    engineHarmonic.frequency.setTargetAtTime(revs * 2.02, now, 0.08);
+    engineGain.gain.setTargetAtTime(volume, now, 0.1);
+}
 
 function playHorn() {
     if (!soundEnabled) return;
@@ -1126,6 +1187,9 @@ document.getElementById('sound-toggle').addEventListener('click', () => {
 
     document.getElementById('sound-toggle').innerText =
         soundEnabled ? '🔊 SOUND ON' : '🔇 SOUND OFF';
+
+    if (soundEnabled && gameStarted) startEngineSound();
+    updateEngineSound(true);
 });
 
 const nitroButton = document.getElementById('nitro');
@@ -1227,6 +1291,7 @@ document.getElementById('pause-button').addEventListener('click', () => {
 
     document.getElementById('pause-button').innerText =
         isPaused ? '▶ RESUME' : '⏸ PAUSE';
+    updateEngineSound(true);
 });
 
 animate();
