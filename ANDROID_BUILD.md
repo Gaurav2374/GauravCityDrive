@@ -4,7 +4,7 @@ The Android wrapper uses the application ID `com.gauravshankpal.citydrive`.
 
 ## Prepare the project
 
-Install Node.js LTS, JDK 17 or later, and Android Studio with the Android SDK.
+Install Node.js LTS, JDK 21 or later, and Android Studio with the Android SDK.
 Then run these commands from the project directory:
 
 ```powershell
