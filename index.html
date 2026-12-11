@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaurav Shankpal's City Drive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+<div id="mobile-controls">
+    <div class="control-row">
+        <button id="left">◀</button>
+        <button id="right">▶</button>
+    </div>
+
+    <div class="control-row">
+        <button id="brake">▼</button>
+        <button id="accelerate">▲</button>
+    </div>
+</div>
+
+<button id="start-button">START GAME</button>
+<button id="view-toggle">👁 DRIVER VIEW</button>
+<button id="track-toggle">🗺 CHANGE TRACK</button>
+
+<div id="map-selector">
+    <h2>CHOOSE YOUR TRACK</h2>
+    <div class="map-options">
+        <button class="map-button selected" data-map="city">🌆 NEON CITY</button>
+        <button class="map-button" data-map="desert">🌵 SUNSET DESERT</button>
+        <button class="map-button" data-map="forest">🌲 PINE FOREST</button>
+        <button class="map-button" data-map="snow">❄️ FROST VALLEY</button>
+    </div>
+</div>
+
+    <div id="game-ui">
+        <h1>GAURAV SHANKPAL'S CITY DRIVE</h1>
+        <p>A GAME BY GAURAV SHANKPAL • WASD / ARROWS TO DRIVE</p>
+    </div>
+
+<div id="dashboard">
+    <div class="dashboard-box">
+        <span>SPEED</span>
+        <h2><span id="speed">0</span> KM/H</h2>
+    </div>
+
+    <div class="dashboard-box">
+        <span>SCORE</span>
+        <h2 id="score">0</h2>
+    </div>
+    <div class="dashboard-box">
+        <span>LIVES</span>
+        <h2 id="lives">3</h2>
+    </div>
+    <div class="dashboard-box" id="track-badge">
+        <span>TRACK</span>
+        <h2 id="track-name">Neon City</h2>
+    </div>
+    <div class="dashboard-box">
+        <span>COINS</span>
+        <h2 id="coins">0</h2>
+    </div>
+</div>
+
+<div id="drive-message" role="status" aria-live="polite"></div>
+<div id="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+    <h2 id="game-over-title">GAME OVER</h2>
+    <p>Drive carefully, Gaurav!</p>
+    <button id="restart-button">PLAY AGAIN</button>
+</div>
+
+<div id="sound-controls">
+    <button id="horn">📢 HORN</button>
+    <button id="sound-toggle">🔊 SOUND ON</button>
+</div>
+
+<button id="nitro">⚡ NITRO</button>
+
+<div id="garage">
+    <button id="garage-toggle" aria-expanded="false" aria-controls="garage-options">🚘 GARAGE</button>
+    <div id="garage-options">
+        <h2>CHOOSE CAR COLOR</h2>
+        <button onclick="changeCarColor(0xff0000)">🔴 RED</button>
+        <button onclick="changeCarColor(0x0000ff)">🔵 BLUE</button>
+        <button onclick="changeCarColor(0xffff00)">🟡 YELLOW</button>
+        <button onclick="changeCarColor(0x00ff00)">🟢 GREEN</button>
+    </div>
+</div>
+
+<button id="pause-button">⏸ PAUSE</button>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
+
